@@ -8,6 +8,7 @@ const remember = document.querySelector("#remember");
 const message = document.querySelector("#message");
 const  CORRECTeMAIL = "s@y.ru";
 const CORRECTpASSWORD = "12345678";
+const CORRECTpHONE = "+70000000000";
 const savedEmail = localStorage.getItem("savedEmail");
 const submitButton = document.querySelector(".submit-button");
 
@@ -32,41 +33,49 @@ showPassword.addEventListener('click', function() {
 
 function handleSubmit(event) {
 event.preventDefault();
-    if (email.value.trim() ===""){
-        changeColor("пустая почта", "error");
-      return;
-    }
 
-if  (password.value.trim() ===""){
-     changeColor("пустой пароль", "error");
+const login = email.value.trim();
+const pass = password.value;
+const isEmail = login.includes("@") && login.includes(".");
+const isPhone =  login.startsWith("+") || login.startsWith("8");
+
+if (login ===""){
+    changeColor("пустой логин", "error");
+    email.focus()
     return;
 }
 
-if (!email.value.includes("@") && !email.value.includes("+")){
-    
-     changeColor("неправильный логин", "error");
-  return;
+if  (pass.trim() ===""){
+    changeColor("пустой пароль", "error");
+    password.focus()
+    return;
 }
 
-if (password.value.length>40){
-    changeColor("слишком длинный пароль", "error");
-  return;
+if (!isEmail && !isPhone){    
+    changeColor("неправильный логин", "error");
+    email.focus()
+    return;
 }
 
-if (password.value.length<8){    
-     changeColor("лишком короткий пароль", "error");
-  return;
+if (pass.length>40){
+    changeColor("пароль должен содержать максимум 40 символов", "error");
+    password.focus()
+    return;
 }
- if (email.value.trim() === CORRECTeMAIL && password.value===CORRECTpASSWORD){
+
+if (pass.length<8){    
+    changeColor("пароль должен содержать минимум 8 символов", "error");
+    password.focus()
+    return;
+}
+ if ((login === CORRECTeMAIL || login===CORRECTpHONE) && pass===CORRECTpASSWORD){
     changeColor("все верно!", "success")
     createFire()
     if (remember.checked ===true){
-        localStorage.setItem("savedEmail", email.value.trim());
-    }else{
-        localStorage.removeItem("savedEmail")
+        localStorage.setItem("savedEmail", login);
     }
  }else{
-    changeColor("Неверная почта или пароль","error")
+    changeColor("Неверный логин или пароль","error")
  }
 }
 
@@ -76,11 +85,15 @@ const changeColor = (text, type) => {
 };
 
 formCard.addEventListener("submit", handleSubmit) ;
+remember.addEventListener("change", () => {
+    if (!remember.checked) {
+        localStorage.removeItem("savedEmail");
+    }
+});
 
 function runAway(event) {
-    btnMax.style.width = btnMax.offsetWidth + "px";
-    btnMax.style.height = btnMax.offsetHeight + "px";
-    btnMax.style.position = "fixed";
+    btnMax.style.width = btnHse.offsetWidth + "px";
+    btnMax.classList.add("is-running");
     
     const maxX = window.innerWidth - btnMax.offsetWidth;
     const maxY = window.innerHeight - btnMax.offsetHeight;
@@ -91,6 +104,7 @@ function runAway(event) {
     btnMax.style.top = y + "px";
 }
 btnMax.addEventListener("mouseenter", runAway);
+btnMax.addEventListener("click", () => changeColor("Вход через Max пока недоступен", "error"));
 btnHse.addEventListener("click", () => changeColor("Вход через ВШЭ пока недоступен", "error"));
 
 function createFire() {
