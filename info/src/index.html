@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма авторизации</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./index.ts"></script>
+  </head>
+  <body>
+    <header class="header">
+      <p>Моя форма авторизации</p>
+    </header>
+    <main class="main">
+      <section class="card outline" aria-labelledby="login-title">
+        <h1 class="card-header" id="login-title">Вход</h1>
+        <form id="form-card">
+          <div
+            class="social-buttons"
+            role="group"
+            aria-label="Вход через другие сервисы"
+          >
+            <button class="button social-button" type="button" id="btn-max">
+              Войти через Max
+            </button>
+            <button class="button social-button" type="button" id="btn-hse">
+              Войти через ВШЭ
+            </button>
+          </div>
+          <div class="divider" aria-hidden="true">
+            <span></span>
+            <p>или</p>
+            <span></span>
+          </div>
+          <div>
+            <label for="email" class="visually-hidden">
+              Электронная почта или телефон
+            </label>
+            <input
+              class="textbox"
+              type="text"
+              id="email"
+              name="email"
+              placeholder="Электронная почта или телефон"
+              autocomplete="username"
+            />
+          </div>
+          <div class="password-group">
+            <label for="password" class="visually-hidden"> Пароль </label>
+            <input
+              class="textbox"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Пароль"
+              autocomplete="current-password"
+            />
+            <button
+              aria-pressed="false"
+              class="show-password"
+              type="button"
+              id="show-password"
+              aria-controls="password"
+            >
+              Показать
+            </button>
+          </div>
+          <a class="forgot-password" href="#">Забыли пароль?</a>
+          <label class="checkbox-label" for="remember">
+            <input type="checkbox" id="remember" name="remember" />
+            Запомнить меня
+          </label>
+          <button class="button submit-button" type="submit">Войти</button>
+          <p id="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <div class="registration" id="registration">
+        <p>
+          Впервые здесь?
+          <a href="#registration"> Зарегистрироваться </a>
+        </p>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>© 2026 Форма авторизации</p>
+    </footer>
+  </body>
+</html>
