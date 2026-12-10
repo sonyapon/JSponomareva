@@ -10,6 +10,7 @@ import { credentialsMatch, validateLogin } from "./login";
 import type { MessageType } from "./types";
 
 import Button from "./components/Button";
+import FlowerBackground from "./components/FlowerBackground";
 import TextField from "./components/TextField";
 import PasswordField from "./components/PasswordField";
 import SocialButtons from "./components/SocialButtons";
@@ -145,6 +146,7 @@ export default function App() {
 
   return (
     <>
+      <FlowerBackground />
       <header className="header">
         <p>Моя форма авторизации</p>
       </header>
