@@ -5,6 +5,7 @@ import {
   type FormEvent,
   type CSSProperties,
 } from "react";
+import { Link, Navigate, Route, Routes } from "react-router";
 
 import { credentialsMatch, validateLogin } from "./login";
 import type { MessageType } from "./types";
@@ -14,6 +15,7 @@ import FlowerBackground from "./components/FlowerBackground";
 import TextField from "./components/TextField";
 import PasswordField from "./components/PasswordField";
 import SocialButtons from "./components/SocialButtons";
+import ForgotPasswordPage from "./ForgotPasswordPage";
 
 type Particle = {
   id: number;
@@ -28,7 +30,7 @@ function readSavedLogin() {
   }
 }
 
-export default function App() {
+function LoginPage() {
   const [savedLogin] = useState(readSavedLogin);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [remember, setRemember] = useState(Boolean(savedLogin));
@@ -146,11 +148,6 @@ export default function App() {
 
   return (
     <>
-      <FlowerBackground />
-      <header className="header">
-        <p>Моя форма авторизации</p>
-      </header>
-
       <main className="main">
         <section className="card outline" aria-labelledby="login-title">
           <h1 className="card-header" id="login-title">
@@ -181,16 +178,9 @@ export default function App() {
 
             <PasswordField value={password} onChange={setPassword} />
 
-            <a
-              className="forgot-password"
-              href="#"
-              onClick={(event) => {
-                event.preventDefault();
-                showError("Восстановление пароля пока недоступно");
-              }}
-            >
+            <Link className="forgot-password" to="/forgot-password">
               Забыли пароль?
-            </a>
+            </Link>
 
             <label className="checkbox-label" htmlFor="remember">
               <input
@@ -234,10 +224,6 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="footer">
-        <p>© 2026 Форма авторизации</p>
-      </footer>
-
       {particles.map(({ id, style }) => (
         <div
           key={id}
@@ -251,6 +237,27 @@ export default function App() {
           💥
         </div>
       ))}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <FlowerBackground />
+      <header className="header">
+        <p>Моя форма авторизации</p>
+      </header>
+
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
+      <footer className="footer">
+        <p>© 2026 Форма авторизации</p>
+      </footer>
     </>
   );
 }

@@ -1,7 +1,13 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { render as renderInDom, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router";
 import { expect, it, beforeEach, afterEach } from "vitest";
 import App from "./App";
+
+function render(element: ReactElement) {
+  return renderInDom(<MemoryRouter>{element}</MemoryRouter>);
+}
 
 beforeEach(() => {
   localStorage.clear();
@@ -148,16 +154,29 @@ it("удаляет сохранённый логин сразу после сн�
   expect(login.value).toBe("");
 });
 
-// Проверка восстановления пароля
-it("показывает сообщение при восстановлении пароля", async () => {
+it("открывает восстановление пароля, принимает запрос и возвращает ко входу", async () => {
   const user = userEvent.setup();
   render(<App />);
 
   await user.click(screen.getByRole("link", { name: "Забыли пароль?" }));
 
+  const heading = screen.getByRole("heading", {
+    name: "Восстановление пароля",
+  });
+  expect(document.activeElement).toBe(heading);
+  const email = screen.getByLabelText<HTMLInputElement>("Электронная почта");
+  await user.click(screen.getByRole("button", { name: "Восстановить пароль" }));
+  expect(email.validity.valueMissing).toBe(true);
+  expect(screen.getByRole("status").textContent).toBe("");
+
+  await user.type(email, "s@y.ru");
+  await user.click(screen.getByRole("button", { name: "Восстановить пароль" }));
   expect(screen.getByRole("status").textContent).toBe(
-    "Восстановление пароля пока недоступно",
+    "Запрос на восстановление принят",
   );
+
+  await user.click(screen.getByRole("link", { name: "Вернуться ко входу" }));
+  expect(screen.getByRole("heading", { name: "Вход", level: 1 })).toBeDefined();
 });
 
 // Проверка регистрации

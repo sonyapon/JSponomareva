@@ -47,7 +47,7 @@ body {
 .flower-background :is(path, circle) {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
- animation: draw-flower 6s ease-in-out infinite; 
+  animation: draw-flower 6s ease-in-out infinite;
 }
 
 .flower-background__petals :is(path, circle) {
@@ -63,11 +63,13 @@ body {
 }
 
 @keyframes draw-flower {
-  0%, 100% {
+  0%,
+  100% {
     stroke-dashoffset: 1;
   }
 
-  40%, 75% {
+  40%,
+  75% {
     stroke-dashoffset: 0;
   }
 }
